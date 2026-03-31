@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Um Convite Especial para Claudinha</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at top right, #fdfcfb 0%, #e2d1c3 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            border-radius: 32px;
+            box-shadow: 0 20px 50px rgba(142, 115, 91, 0.15);
+            max-width: 450px;
+            width: 90%;
+            padding: 50px 40px;
+            text-align: center;
+            transform: translateY(30px);
+            opacity: 0;
+            animation: slideUp 1s ease-out forwards;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        @keyframes slideUp {
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .cursive {
+            font-family: 'Dancing Script', cursive;
+            color: #8e735b;
+        }
+
+        .heart {
+            color: #e63946;
+            display: inline-block;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.2); opacity: 1; }
+        }
+
+        .btn-confirm {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            background: linear-gradient(135deg, #a68b72 0%, #8e735b 100%);
+        }
+
+        .btn-confirm:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(142, 115, 91, 0.3);
+        }
+
+        .date-container {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #eee;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .date-text {
+            color: #8e735b;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+        }
+
+        #success-message {
+            display: none;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="invite-card">
+        <div class="mb-8">
+            <span class="text-6xl heart">♥</span>
+        </div>
+        
+        <h1 class="cursive text-4xl mb-8">Para a Claudinha</h1>
+        
+        <p class="text-gray-700 text-lg leading-relaxed mb-10">
+            Mãe, queria te convidar pra apresentação do meu projeto final. É um momento muito importante pra mim, e eu vou ficar muito feliz se você puder estar lá.
+        </p>
+
+        <div class="space-y-6">
+            <button onclick="confirmAttendance()" class="btn-confirm w-full text-white font-semibold py-4 px-8 rounded-2xl shadow-lg">
+                Eu vou com certeza!
+            </button>
+            
+            <!-- Nova localização e estilo da data -->
+            <div class="date-container">
+                <span class="text-gray-400 text-xs italic mb-1">Guarda este dia:</span>
+                <span class="date-text">22 DE ABRIL</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="success-message" class="text-center p-10 bg-white rounded-3xl shadow-2xl fixed z-50 max-w-sm mx-auto border-t-4 border-red-400">
+        <h2 class="cursive text-4xl text-brown-700 mb-4">Incrível!</h2>
+        <p class="text-gray-600 mb-2">Já marquei no calendário!</p>
+        <p class="font-bold text-[#8e735b]">22 de Abril • Esperamos por ti</p>
+        <p class="mt-6 text-3xl">✨🎈✨</p>
+    </div>
+
+    <script>
+        function createConfetti() {
+            const colors = ['#8e735b', '#d4a373', '#e63946', '#f1faee', '#a8dadc'];
+            for (let i = 0; i < 60; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.top = '-10px';
+                confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+                
+                document.body.appendChild(confetti);
+
+                const animation = confetti.animate([
+                    { transform: `translate(0, 0) rotate(0deg)`, opacity: 1 },
+                    { transform: `translate(${(Math.random() - 0.5) * 250}px, 100vh) rotate(${Math.random() * 720}deg)`, opacity: 0 }
+                ], {
+                    duration: Math.random() * 2500 + 1500,
+                    easing: 'cubic-bezier(.1, .7, .4, 1)'
+                });
+
+                animation.onfinish = () => confetti.remove();
+            }
+        }
+
+        function confirmAttendance() {
+            const card = document.getElementById('invite-card');
+            const success = document.getElementById('success-message');
+            
+            card.style.transition = 'all 0.6s cubic-bezier(0.4, 0, 0.2, 1)';
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(-20px) scale(0.95)';
+            
+            setTimeout(() => {
+                card.style.display = 'none';
+                success.style.display = 'block';
+                createConfetti();
+            }, 600);
+        }
+    </script>
+</body>
+</html>
